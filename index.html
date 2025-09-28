@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDoList - Portfolio</title>
+  <style>
+    /* ==== RESET ==== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 500px;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2a5298;
+      font-size: 26px;
+    }
+
+    .task-input {
+      display: grid;
+      grid-template-columns: 1fr 100px;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .task-input input, 
+    .task-input select, 
+    .task-input button {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .task-input select {
+      grid-column: span 2;
+    }
+
+    .task-input input[type="date"] {
+      grid-column: span 2;
+    }
+
+    .task-input button {
+      background: #2a5298;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .task-input button:hover {
+      background: #1e3c72;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      background: #f8f9fc;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 6px solid #ccc;
+      transition: 0.3s;
+    }
+
+    li.done {
+      text-decoration: line-through;
+      opacity: 0.7;
+      background: #e0e7ff;
+    }
+
+    .priority-high { border-left: 6px solid #e63946; }
+    .priority-medium { border-left: 6px solid #ff9f1c; }
+    .priority-low { border-left: 6px solid #06d6a0; }
+
+    .actions button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      margin-left: 8px;
+      transition: transform 0.2s;
+    }
+
+    .actions button:hover {
+      transform: scale(1.2);
+    }
+
+    .done-btn { color: #06d6a0; }
+    .delete-btn { color: #e63946; }
+
+    /* ==== ANIM ==== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==== RESPONSIVE ==== */
+    @media(max-width: 600px) {
+      .task-input {
+        grid-template-columns: 1fr;
+      }
+      .task-input select,
+      .task-input input[type="date"] {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📋 ToDoList</h1>
+    <div class="task-input">
+      <input type="text" id="taskInput" placeholder="Nouvelle tâche...">
+      <button onclick="addTask()">➕ Ajouter</button>
+      <select id="priority">
+        <option value="low">Priorité : Basse</option>
+        <option value="medium">Priorité : Moyenne</option>
+        <option value="high">Priorité : Haute</option>
+      </select>
+      <input type="date" id="taskDate">
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+    const prioritySelect = document.getElementById("priority");
+    const taskDate = document.getElementById("taskDate");
+
+    function addTask() {
+      const taskText = taskInput.value.trim();
+      const priority = prioritySelect.value;
+      const date = taskDate.value;
+
+      if (taskText === "") return;
+
+      const li = document.createElement("li");
+      li.classList.add(`priority-${priority}`);
+
+      li.innerHTML = `
+        <span>${taskText} ${date ? "📅 ("+date+")" : ""}</span>
+        <div class="actions">
+          <button class="done-btn" onclick="toggleDone(this)">✅</button>
+          <button class="delete-btn" onclick="deleteTask(this)">🗑️</button>
+        </div>
+      `;
+
+      taskList.appendChild(li);
+      taskInput.value = "";
+      taskDate.value = "";
+      prioritySelect.value = "low";
+    }
+
+    function toggleDone(button) {
+      const li = button.closest("li");
+      li.classList.toggle("done");
+    }
+
+    function deleteTask(button) {
+      const li = button.closest("li");
+      li.remove();
+    }
+  </script>
+</body>
+</html>
